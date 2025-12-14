@@ -1,0 +1,219 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">// data.js</span></p>
+<p class="p1"><span class="s1">// Координаты: [Y, X] в пикселях относительно картинки map.jpg (2048 x 1614)</span></p>
+<p class="p1"><span class="s1">// Это стартовые позиции. Если надо, я их быстро подгоню.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">const LOCATIONS = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>// Стена Мария</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "shiganshina",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Шиганшина",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Стена Мария",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "район",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "city",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [1490, 820],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Южный район Стены Мария. Родной район Эрена, Микасы и Армина до разрушения.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: ["Эрен Йегер", "Микаса Аккерман", "Армин Арлерт"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: "https://attackontitan.fandom.com/ru/wiki/%D0%A8%D0%B8%D0%B3%D0%B0%D0%BD%D1%88%D0%B8%D0%BD%D0%B0"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "forest_giant_trees",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Лес гигантских деревьев",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Стена Мария",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "лес",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "forest",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [880, 520],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Отдельные участки леса внутри и вне Стен. Стратегически удобен для использования УПМ.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: "https://attackontitan.fandom.com/ru/wiki/%D0%9B%D0%B5%D1%81_%D0%B3%D0%B8%D0%B3%D0%B0%D0%BD%D1%82%D1%81%D0%BA%D0%B8%D1%85_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%8C%D0%B5%D0%B2"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>// Стена Роза</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "utopia",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Утопия",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Стена Роза",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "район",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "city",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [700, 820],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Северный район Стены Роза. В основной истории показан мало.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: "https://attackontitan.fandom.com/ru/wiki/%D0%A3%D1%82%D0%BE%D0%BF%D0%B8%D1%8F"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "karanes",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Каранес",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Стена Роза",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "район",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "city",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [930, 1120],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Восточный район Стены Роза. Родной город Мины Каролины.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: ["Мина Каролина"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: "https://attackontitan.fandom.com/ru/wiki/%D0%9A%D0%B0%D1%80%D0%B0%D0%BD%D0%B5%D1%81"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "trost",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Трост",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Стена Роза",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "район",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "city",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [1210, 820],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Южный район Стены Роза. Город-«приманка» для титанов. Родной город Жана Кирштейна.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: ["Жан Кирштейн", "Томас Вагнер"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: "https://attackontitan.fandom.com/ru/wiki/%D0%A2%D1%80%D0%BE%D1%81%D1%82"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "khlorba",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Хлорба",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Стена Роза",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "район",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "city",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [1120, 500],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Западный район Стены Роза.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: "https://attackontitan.fandom.com/ru/wiki/%D0%A5%D0%BB%D0%BE%D1%80%D0%B1%D0%B0"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "ragako",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Рагако",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Стена Роза",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "деревня",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "village",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [1030, 560],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Небольшая деревня в пределах Стены Роза. Родина Конни Спрингера.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: ["Конни Спрингер"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: "https://attackontitan.fandom.com/ru/wiki/%D0%A0%D0%B0%D0%B3%D0%B0%D0%BA%D0%BE"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "dauper",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Даупер",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Стена Роза",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "деревня",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "village",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [1560, 600],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Удалённая деревня охотников в горном лесу на юге Стены Роза. Родина Саши Блауз.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: ["Саша Блауз"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: "https://attackontitan.fandom.com/ru/wiki/%D0%94%D0%B0%D1%83%D0%BF%D0%B5%D1%80"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "jinae",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Джинай",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Стена Роза",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "город",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "city",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [1500, 930],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Город на юге Стены Роза. Родной город Марко Ботта.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: ["Марко Ботт"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: "https://attackontitan.fandom.com/ru/wiki/%D0%94%D0%B6%D0%B8%D0%BD%D0%B0%D0%B9"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "utgard_castle",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Замок Утгард",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Стена Роза",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "замок",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "castle",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [1080, 760],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Заброшенный замок близко к внутренней стороне Стены Роза.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: "https://attackontitan.fandom.com/ru/wiki/%D0%97%D0%B0%D0%BC%D0%BE%D0%BA_%D0%A3%D1%82%D0%B3%D0%B0%D1%80%D0%B4"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>// Стена Сина</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "stohess",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Стохес",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Стена Сина",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "район",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "city",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [970, 990],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Восточный район Стены Сина. Здесь Разведкорпус захватил Женскую особь.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: "https://attackontitan.fandom.com/ru/wiki/%D0%A1%D1%82%D0%BE%D1%85%D0%B5%D1%81"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "ehrmich",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Гермина",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Стена Сина",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "район",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "city",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [1400, 790],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Южный район Стены Сина. Через него эвакуировались беженцы при ложной тревоге о проломе.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: "https://attackontitan.fandom.com/ru/wiki/%D0%93%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "yarkel",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Яркел",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Стена Сина",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "район",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "city",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [1020, 610],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Западный район Стены Сина.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: "https://attackontitan.fandom.com/ru/wiki/%D0%AF%D1%80%D0%BA%D0%B5%D0%BB"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "orvud",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Орвуд",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Стена Сина",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "район",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "city",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [560, 820],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Северный район Стены Сина.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: "https://attackontitan.fandom.com/ru/wiki/%D0%9E%D1%80%D0%B2%D1%83%D0%B4"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "mitras",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Митра (столица)",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Стена Сина",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "столица",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "capital",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [980, 820],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Центральный район Стены Сина. Столица на Парадизе, центр власти и дворянства.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: "https://attackontitan.fandom.com/ru/wiki/%D0%9C%D0%B8%D1%82%D1%80%D0%B0"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "underground_city",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Подземный город",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Стена Сина",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "подземелье",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "dungeon",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [1020, 840],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Бедный подземный город под Митрой и другими районами Стены Сина. Здесь вырос Леви.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: ["Леви Аккерман"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: "https://attackontitan.fandom.com/ru/wiki/%D0%9F%D0%BE%D0%B4%D0%B7%D0%B5%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>},</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>// Другое (можно добавлять порты/лес/горы и т.д. по мере уточнения)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id: "horse_hint",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>name: "Метка (пример коня)",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>group: "Другое",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>type: "иконка",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>icon: "horse",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>xy: [1120, 860],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>description: "Пример «конька» 🐴. Скажи, где именно ты хочешь коней на карте, и я добавлю.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>characters: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>wiki: ""</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1">];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+</body>
+</html>

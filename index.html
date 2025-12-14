@@ -1,0 +1,284 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!doctype html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="ru"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;Парадиз - интерактивная карта&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;link</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>rel="stylesheet"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>crossorigin=""</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>html, body { height: 100%; margin: 0; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.app {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>grid-template-columns: 340px 1fr;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.sidebar {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-right: 1px solid #ddd;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>overflow: auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: #fafafa;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>#map { height: 100%; width: 100%; background: #eee; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>h1 { font-size: 16px; margin: 0 0 8px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.muted { color: #666; font-size: 12px; line-height: 1.3; margin: 6px 0 10px; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.search {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid #ccc;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-sizing: border-box;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>outline: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.filters { margin: 10px 0; display: grid; gap: 6px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.filters label { font-size: 13px; display: flex; gap: 8px; align-items: center; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.list { margin-top: 10px; display: grid; gap: 8px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.item {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid #e5e5e5;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>cursor: pointer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.item:hover { border-color: #cfcfcf; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.item-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.item-meta { font-size: 12px; color: #666; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.pill {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: inline-block;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 11px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 2px 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 999px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid #ddd;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-right: 6px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: #f6f6f6;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: #333;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.popup h3 { margin: 0 0 6px; font-size: 14px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.popup p { margin: 0 0 8px; font-size: 13px; line-height: 1.35; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.popup .small { font-size: 12px; color: #555; margin: 0; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.popup a { color: #0b57d0; text-decoration: none; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.popup a:hover { text-decoration: underline; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.icon-emoji {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 18px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>line-height: 18px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 18px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 18px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-align: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@media (max-width: 900px) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>.app { grid-template-columns: 1fr; grid-template-rows: 320px 1fr; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>.sidebar { border-right: none; border-bottom: 1px solid #ddd; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="app"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;aside class="sidebar"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h1&gt;Парадиз (весь остров)&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="muted"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>Поиск, фильтры, кликабельные метки. Нажми на локацию в списке или на точку на карте.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;input id="search" class="search" placeholder="Поиск: Шиганшина, Трост, Митра..." /&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="filters"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;label&gt;&lt;input type="checkbox" class="filter" value="Стена Мария" checked&gt; Стена Мария&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;label&gt;&lt;input type="checkbox" class="filter" value="Стена Роза" checked&gt; Стена Роза&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;label&gt;&lt;input type="checkbox" class="filter" value="Стена Сина" checked&gt; Стена Сина&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;label&gt;&lt;input type="checkbox" class="filter" value="Другое" checked&gt; Другое&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="list" class="list"&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="muted"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>Если какая-то точка стоит не идеально, скажи мне: “Шиганшина чуть южнее”, и я подправлю координаты в data.js.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/aside&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;main id="map"&gt;&lt;/main&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>crossorigin=""</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&gt;&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script src="./data.js"&gt;&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// 1) Размеры твоей картинки map.jpg (я ориентируюсь на твою карту: 1614 x 2048)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Leaflet CRS.Simple: координаты = пиксели</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const IMG_W = 1614;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const IMG_H = 2048;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const map = L.map("map", {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>crs: L.CRS.Simple,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>minZoom: -2,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>maxZoom: 2,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>zoomSnap: 0.25,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>zoomDelta: 0.5,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>attributionControl: false</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const bounds = [[0, 0], [IMG_H, IMG_W]];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>L.imageOverlay("./map.jpg", bounds).addTo(map);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>map.fitBounds(bounds);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Иконки (без файлов, чтобы было проще)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const ICONS = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>city: L.divIcon({ className: "icon-emoji", html: "🏙️", iconSize: [18,18], iconAnchor: [9,9] }),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>village: L.divIcon({ className: "icon-emoji", html: "🏠", iconSize: [18,18], iconAnchor: [9,9] }),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>forest: L.divIcon({ className: "icon-emoji", html: "🌲", iconSize: [18,18], iconAnchor: [9,9] }),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>castle: L.divIcon({ className: "icon-emoji", html: "🏰", iconSize: [18,18], iconAnchor: [9,9] }),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>capital: L.divIcon({ className: "icon-emoji", html: "👑", iconSize: [18,18], iconAnchor: [9,9] }),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>dungeon: L.divIcon({ className: "icon-emoji", html: "🕳️", iconSize: [18,18], iconAnchor: [9,9] }),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>horse: L.divIcon({ className: "icon-emoji", html: "🐴", iconSize: [18,18], iconAnchor: [9,9] }),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>other: L.divIcon({ className: "icon-emoji", html: "📍", iconSize: [18,18], iconAnchor: [9,9] }),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function escapeHtml(s) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return String(s || "")</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.replaceAll("&amp;", "&amp;amp;")</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.replaceAll("&lt;", "&amp;lt;")</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.replaceAll("&gt;", "&amp;gt;");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function popupHTML(loc) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const chars = (loc.characters &amp;&amp; loc.characters.length)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>? `&lt;p class="small"&gt;&lt;b&gt;Персонажи:&lt;/b&gt; ${loc.characters.map(escapeHtml).join(", ")}&lt;/p&gt;`</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>: `&lt;p class="small"&gt;&lt;b&gt;Персонажи:&lt;/b&gt; нет данных&lt;/p&gt;`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const link = loc.wiki</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>? `&lt;p class="small"&gt;&lt;a href="${loc.wiki}" target="_blank" rel="noopener"&gt;Открыть статью на вики&lt;/a&gt;&lt;/p&gt;`</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>: "";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="popup"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h3&gt;${escapeHtml(loc.name)}&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p&gt;${escapeHtml(loc.description)}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>${chars}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p class="small"&gt;&lt;b&gt;Категория:&lt;/b&gt; ${escapeHtml(loc.group)} · &lt;b&gt;Тип:&lt;/b&gt; ${escapeHtml(loc.type)}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>${link}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Рендер маркеров</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const markers = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const byId = new Map();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function addMarker(loc) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const icon = ICONS[loc.icon] || ICONS.other;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const m = L.marker(loc.xy, { icon }).addTo(map).bindPopup(popupHTML(loc));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>m.on("click", () =&gt; { highlightInList(loc.id); });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>markers.push({ loc, marker: m });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>byId.set(loc.id, m);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>LOCATIONS.forEach(addMarker);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Фильтры + поиск</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const searchEl = document.getElementById("search");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const listEl = document.getElementById("list");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function getActiveGroups() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return Array.from(document.querySelectorAll(".filter"))</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.filter(cb =&gt; cb.checked)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.map(cb =&gt; cb.value);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function match(loc, q, groups) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!groups.includes(loc.group)) return false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!q) return true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const hay = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>loc.name,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>loc.group,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>loc.description,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>...(loc.characters || [])</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>].join(" ").toLowerCase();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return hay.includes(q.toLowerCase());</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function renderList() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const q = searchEl.value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const groups = getActiveGroups();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const filtered = LOCATIONS.filter(loc =&gt; match(loc, q, groups));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>listEl.innerHTML = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>filtered.forEach(loc =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const div = document.createElement("div");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>div.className = "item";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>div.dataset.id = loc.id;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const pills = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>`&lt;span class="pill"&gt;${escapeHtml(loc.group)}&lt;/span&gt;`,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>`&lt;span class="pill"&gt;${escapeHtml(loc.type)}&lt;/span&gt;`</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>].join("");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>div.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="item-title"&gt;${escapeHtml(loc.name)} &lt;span style="font-weight:400"&gt;(${pills})&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="item-meta"&gt;${escapeHtml(loc.description)}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>div.onclick = () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const m = byId.get(loc.id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (!m) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>map.setView(m.getLatLng(), Math.max(map.getZoom(), 0), { animate: true });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>m.openPopup();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>highlightInList(loc.id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>listEl.appendChild(div);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function highlightInList(id) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.querySelectorAll(".item").forEach(el =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.style.outline = (el.dataset.id === id) ? "2px solid #0b57d0" : "none";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.querySelectorAll(".filter").forEach(cb =&gt; cb.addEventListener("change", renderList));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>searchEl.addEventListener("input", renderList);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>renderList();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+</body>
+</html>
